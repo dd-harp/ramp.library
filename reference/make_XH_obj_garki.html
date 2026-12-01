@@ -97,7 +97,7 @@ with change_XH_pars.garki. Values in options override parameter arguments."><!--
   <div class="col-md-9 contents">
     <div class="page-header">
     <h1>Make a module object for <code>garki</code> (<strong>XH</strong>)</h1>
-    <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/malaria-garki.R" class="external-link"><code>R/malaria-garki.R</code></a></small>
+    <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/main/R/XH-mod-garki.R" class="external-link"><code>R/XH-mod-garki.R</code></a></small>
     <div class="hidden name"><code>make_XH_obj_garki.Rd</code></div>
     </div>
 
@@ -117,11 +117,12 @@ with <a href="change_XH_pars.garki.html">change_XH_pars.garki</a>. Values in <co
 <span>  nu <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">15</span>,</span>
 <span>  alpha1 <span class="op">=</span> <span class="fl">0.002</span>,</span>
 <span>  alpha2 <span class="op">=</span> <span class="fl">0.00019</span>,</span>
-<span>  q1 <span class="op">=</span> <span class="fl">0.7</span>,</span>
-<span>  q2 <span class="op">=</span> <span class="fl">0.5</span>,</span>
-<span>  q3 <span class="op">=</span> <span class="fl">0.3</span>,</span>
-<span>  mu <span class="op">=</span> <span class="fl">1</span><span class="op">/</span><span class="fl">65</span><span class="op">/</span><span class="fl">365</span>,</span>
-<span>  q <span class="op">=</span> <span class="fl">0.8</span></span>
+<span>  c1 <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  c2 <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  c3 <span class="op">=</span> <span class="fl">0</span>,</span>
+<span>  q1 <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  q2 <span class="op">=</span> <span class="fl">1</span>,</span>
+<span>  q3 <span class="op">=</span> <span class="fl">0.7</span></span>
 <span><span class="op">)</span></span></code></pre></div>
     </div>
 
@@ -161,24 +162,28 @@ with <a href="change_XH_pars.garki.html">change_XH_pars.garki</a>. Values in <co
 <dd><p>a <a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a> rate of acquiring immunity</p></dd>
 
 
+<dt id="arg-c-">c1<a class="anchor" aria-label="anchor" href="#arg-c-"></a></dt>
+<dd><p>infectiousness for y1</p></dd>
+
+
+<dt id="arg-c-">c2<a class="anchor" aria-label="anchor" href="#arg-c-"></a></dt>
+<dd><p>infectiousness for y2</p></dd>
+
+
+<dt id="arg-c-">c3<a class="anchor" aria-label="anchor" href="#arg-c-"></a></dt>
+<dd><p>infectiousness for y3</p></dd>
+
+
 <dt id="arg-q-">q1<a class="anchor" aria-label="anchor" href="#arg-q-"></a></dt>
-<dd><p>a <a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a> detection of y1</p></dd>
+<dd><p>test positivity for y1</p></dd>
 
 
 <dt id="arg-q-">q2<a class="anchor" aria-label="anchor" href="#arg-q-"></a></dt>
-<dd><p>a <a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a> detection of y2</p></dd>
+<dd><p>test positivity for y2</p></dd>
 
 
 <dt id="arg-q-">q3<a class="anchor" aria-label="anchor" href="#arg-q-"></a></dt>
-<dd><p>a <a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a> detection of y3</p></dd>
-
-
-<dt id="arg-mu">mu<a class="anchor" aria-label="anchor" href="#arg-mu"></a></dt>
-<dd><p>a <a href="https://rdrr.io/r/base/numeric.html" class="external-link">numeric</a> the death rate</p></dd>
-
-
-<dt id="arg-q">q<a class="anchor" aria-label="anchor" href="#arg-q"></a></dt>
-<dd><p>test positivity; a numeric scalar or input of length <code>nStrata</code></p></dd>
+<dd><p>test positivity for y3</p></dd>
 
 </dl></div>
     <div id="value">
