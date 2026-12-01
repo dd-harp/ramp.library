@@ -1,25 +1,11 @@
 testthat::test_that("initial-value changers preserve stored state structure and other species", {
-  modules <- c(
-    BQ = "adult-MY-BQ.R", BQm = "adult-MY-BQm.R",
-    SEIR = "host-xde-SEIR.R", SEIRV = "host-xde-SEIRV.R",
-    SIR = "host-xde-SIR.R", SIRS = "host-xde-SIRS.R",
-    SEIS = "human-XH-SEIS.R", SEISd = "human-XH-SEISd.R",
-    SIPd = "malaria-XH-SIPd.R"
-  )
-  for (module in names(modules)) {
+  modules <- c("BQ", "BQm", "SEIR", "SEIRV", "SIR", "SIRS", "SEIS", "SEISd", "SIPd")
+  for (module in modules) {
     component <- if (module %in% c("BQ", "BQm")) "MY" else "XH"
     constructor <- paste0("make_", component, "_inits_", module)
     changer <- paste0("change_", component, "_inits.", module)
     env <- new.env(parent = baseenv())
-    expressions <- parse(testthat::test_path("..", "..", "R", modules[[module]]))
-    for (name in c(constructor, changer)) {
-      definition <- Filter(function(expr) {
-        is.call(expr) && as.character(expr[[1]])[1] %in% c("<-", "=") &&
-          identical(expr[[2]], as.name(name))
-      }, expressions)
-      testthat::expect_length(definition, 1L)
-      eval(definition[[1]], env)
-    }
+    copy_library_functions(c(constructor, changer), env)
     env$checkIt <- ramp.xds::checkIt
     env$get_XH_inits <- function(xds_obj, i) xds_obj$XH_obj[[i]]$inits
     states <- setdiff(names(formals(env[[constructor]])),

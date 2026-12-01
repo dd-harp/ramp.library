@@ -393,7 +393,7 @@ F_pfpr_by_pcr.newXHname <- function(vars, XH_obj) {
 #' @inheritParams ramp.xds::check_XH
 #' @return an **`xds`** model object
 #' @export
-check_XH.newXHname <- function(xds_obj, i) {
+check_XH.newXHname <- function(xds_obj, t=0, i) {
   xds_obj
 }
 

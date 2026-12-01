@@ -8,12 +8,25 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-add this.
+This module implements a model of malaria infection and immunity developed for the Garki Project, herein called the Garki Model. The model has been modified slightly from the original:
 
-```{r, echo=FALSE, warning=FALSE, messages=FALSE, purl=F}
-suppressMessages(library(knitr))
-suppressMessages(library(ramp.xds))
-suppressMessages(library(ramp.library))
++ in the published model, transition from exposed states ($x_2 \rightarrow y_1$ and $x_3 \rightarrow y_3$) occurred after a delay of $N=15$ days. Here the transition occurs at a constant per-capita rate $\nu$.
+
++ in the published model, the states $y_2$ and $y_3$ were not infectious. Here they transmit with probability $c_2$ and $c_3$. The default values align with the original publication: $c_2=c_3=0.$ 
+
++ the module uses the flexible implentation for birth and death models; 
+
+The original model was a discrete time system. This module implements the model as a discrete-time system and as a system of ordinary differential equations.  
+
+*** 
+
+![**Figure** --- a flow diagram for the Garki Model: grey states ($x_1$ and $x_3$) are uninfected; yellow states ($x_2$ and $x_4$) are incubating; the red state is infected and infectious ($y_1$); in the original model, the purple states are infected but not infectious ($y_2$ and $y_3$). Immunity develops Births enter the $x_1$ state. Deaths occur from  all states at a constant, per-capita rate.](garki.drawio.png){width=100%}
+
+*** 
+
+```{r}
+library(ramp.xds)
+library(ramp.library)
 ```
 
 ```{r, echo=F}
@@ -21,12 +34,13 @@ suppressMessages(library(ramp.library))
 ```
 
 
-```{r, fig.width=6, fig.height=3.5}
+```{r, fig.width=6, fig.height=3.5, eval=F}
 garki <- xds_setup(XHname = "garki", MYname = "SI")
 garki <- xds_solve(garki, Tmax=3650, dt = 15)
 xds_plot_X(garki, 1)
 ```
 
+## Background
 
 In the early 1950s, George Macdonald's updated Ross's mathematical theory and published a quantitative synthesis of malaria epidemiology and control. In field trials in the late 1960s, Macdonald's models were tested, exposing some of their weaknesses (Nájera, 1973; Nájera, 1974). Many of these weaknesses were addressed when Klaus Dietz and his colleagues published a new malaria model, in the 1970s, that was field tested in The Garki Project (Dietz, Molineaux, & Thomas, 1974). 
 

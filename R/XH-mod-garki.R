@@ -1,45 +1,101 @@
 
 # specialized methods for the human garki model
 
-#' @title The `garki` module for the XH component
+# The garki module for the XH component ----
+
+#' @title The `garki` module for the **XH** component
+#'
 #' @description
-#' Implements the **XH** component using a continuous-time version of the
-#' Garki model of malaria infection dynamics \insertRef{DietzK1974GarkiModel}{ramp.library}.
+#' In 1974, a mathematical model was developed as part of The Garki Project.
+#' This implements a slightly modified version of the Garki model for
+#' malaria infection dynamics \insertRef{DietzK1974GarkiModel}{ramp.library}
 #' The model tracks multiple stages of infection and immunity, originally
 #' designed to capture the dynamics of *P. falciparum* malaria in the Garki
 #' district of Nigeria.
 #'
 #' @section State Variables:
+#'
 #' \describe{
 #'   \item{`H`}{total human (or host) population density}
-#'   \item{`x1`}{density of susceptible non-immune humans}
-#'   \item{`x2`}{density of newly infected humans}
-#'   \item{`y1`}{density of individuals with patent infections (stage 1)}
-#'   \item{`y2`}{density of individuals with patent infections (stage 2)}
-#'   \item{`y3`}{density of individuals with patent infections (stage 3, semi-immune)}
-#'   \item{`x3`}{density of non-immune individuals who cleared infection}
-#'   \item{`x4`}{density of semi-immune susceptibles}
+#'   \item{\eqn{x_2} or `x2`}{density of newly infected humans}
+#'   \item{\eqn{y_1} or `y1`}{density of individuals with patent infections (stage 1)}
+#'   \item{\eqn{y_2} or `y2`}{density of individuals with patent infections (stage 2)}
+#'   \item{\eqn{y_3} or `y3`}{density of individuals with patent infections (stage 3, semi-immune)}
+#'   \item{\eqn{x_3} or `x3`}{density of non-immune individuals who cleared infection}
+#'   \item{\eqn{x_4} or `x4`}{density of semi-immune susceptibles}
+#'   \item{\eqn{x_1} or `x1 = H-x2-y1-y3-x3-x4`}{density of susceptible non-immune humans}
 #' }
+#'
+#' @section Dynamical Term:
+#'
+#' \describe{
+#'   \item{\eqn{h} or `foi`}{The force of infection}
+#'   \item{\eqn{\eta} or `ar`}{The attack rate}
+#' }
+#'
+#' + The system of differential equations uses the FoI \eqn{h}
+#' + The discrete time system uses the AR \eqn{\eta}.
 #'
 #' @inheritSection ramp.xds::SIS Demography
 #'
 #' @section Parameters:
 #' \describe{
-#'   \item{`q`}{test positivity (default `0.8`)}
-#'   \item{`r1`, `r2`}{recovery rates for the two classes of infected individuals}
-#'   \item{`alpha1`, `alpha2`}{progression rates between patent infection stages}
-#'   \item{`nu`}{rate of progression from newly infected to patent infection}
+#'   \item{\eqn{r_1} or `r1`}{recovery rate for simple infections of non-immune individuals}
+#'   \item{\eqn{r_2} or `r2`}{recovery rate or simple infections of semi-immune individuals}
+#'   \item{\eqn{\alpha_1} or `alpha1`}{progression rate from \eqn{y_1} to \eqn{y_2}}
+#'   \item{\eqn{\alpha_2} or `alpha2`}{progression rate from \eqn{y_2} to \eqn{y_3}}
+#'   \item{\eqn{\nu} or `nu`}{rate of progression from newly infected to patent infection}
 #'   \item{`b`}{transmission probability from mosquito to human}
-#'   \item{`c`}{transmission probability from human to mosquito}
+#'   \item{\eqn{c_1} or `c1`}{transmission probability from human to mosquito for \eqn{y_1}}
+#'   \item{\eqn{c_2} or `c2`}{transmission probability from human to mosquito for \eqn{y_2}}
+#'   \item{\eqn{c_3} or `c3`}{transmission probability from human to mosquito for \eqn{y_3}}
+#'   \item{\eqn{q_1} or `q1`}{test positivity for \eqn{y_1}}
+#'   \item{\eqn{q_2} or `q2`}{test positivity for \eqn{y_2}}
+#'   \item{\eqn{q_3} or `q3`}{test positivity for \eqn{y_3}}
 #' }
 #'
 #' @section Prevalence:
-#' [F_pr_obs.garki] returns observed prevalence \eqn{x_q=qx},
-#' where [F_prevalence.garki] returns \eqn{x=(y_1+y_2+y_3)/H}.
+#' True prevalence is \deqn{x = \frac{\textstyle{y_1+y_2+y_3}}{\textstyle H}}
+#' Observed prevalence is \deqn{x_q = \frac{\textstyle{q_1 y_1+q_2 y_2+q_3 y_3}}{\textstyle H}}
+#'
+#'
+#' @section Clearing Infections:
+#'
+#' \deqn{R_i =\frac{\textstyle{h}}{\textstyle{e^{h/r_i}-1}}}
+#' for \eqn{i = 1,2}
+#'
+#' @section DTS:
+#'
+#' \deqn{\begin{array}{rl}
+#' \Delta H &= \mathbf{B}(t,y)-\mathbf{D}(t,H) \\
+#' \Delta x_2 &= hx_1-\nu x_2-\mathbf{D}(t,x_2) \\
+#' \Delta x_3 &= R_2y_3-hx_3-\mathbf{D}(t,x_3) \\
+#' \Delta x_4 &= hx_3-\nu x_4-\mathbf{D}(t,x_4) \\
+#' \Delta y_1 &= \nu x_2-\alpha_1y_1-\mathbf{D}(t,y_1) \\
+#' \Delta y_2 &= \alpha_1y_1-R_1y_2-\alpha_2y_2-\mathbf{D}(t,y_2) \\
+#' \Delta y_3 &= \alpha_2y_2+\nu x_4-R_2y_3-\mathbf{D}(t,y_3)
+#' \end{array}}
+#'
+#' @section ODE:
+#'
+#' \deqn{\begin{array}{rl}
+#' dH/dt &= \mathbf{B}(t,y)-\mathbf{D}(t,H) \\
+#' dx_2/dt &= hx_1-\nu x_2-\mathbf{D}(t,x_2) \\
+#' dx_3/dt &= R_2y_3-hx_3-\mathbf{D}(t,x_3) \\
+#' dx_4/dt &= hx_3-\nu x_4-\mathbf{D}(t,x_4) \\
+#' dy_1/dt &= \nu x_2-\alpha_1y_1-\mathbf{D}(t,y_1) \\
+#' dy_2/dt &= \alpha_1y_1-R_1y_2-\alpha_2y_2-\mathbf{D}(t,y_2) \\
+#' dy_3/dt &= \alpha_2y_2+\nu x_4-R_2y_3-\mathbf{D}(t,y_3)
+#' \end{array}}
+#'
+#'
 #'
 #' @references
 #' \insertRef{DietzK1974GarkiModel}{ramp.library}
 #'
+#' @seealso
+#' + [ramp.xds::XH_module_list]
+#' + [dXHdt.garki] and [Update_XHt.garki]
 #' @name garki
 #' @rdname garki
 NULL
@@ -79,7 +135,6 @@ dXHdt.garki = function(t, y, xds_obj, i){
       R2 = foi/(exp(foi/r2) - 1)
 
       dH = Births(t, y, xds_obj, i) - Deaths(t, H, xds_obj, i)
-#     dx1 = Births(t, y, xds_obj, i) -foi*x1 + R1*y2 + dHdt(t, H, Hpar)
       dx2 = foi*x1 - nu*x2 - Deaths(t, x2, xds_obj, i)
       dy1 = nu*x2 - alpha1*y1  - Deaths(t, y1, xds_obj, i)
       dy2 = alpha1*y1 - R1*y2 - alpha2*y2 - Deaths(t, y2, xds_obj, i)
@@ -87,6 +142,53 @@ dXHdt.garki = function(t, y, xds_obj, i){
       dx3 = R2*y3 - foi*x3 - Deaths(t, x3, xds_obj, i)
       dx4 = foi*x3 - nu*x4 - Deaths(t, x4, xds_obj, i)
       return(c(dH, dx2, dy1, dy2, dy3, dx3, dx4))
+    })
+  })
+}
+
+#' @title Compute the derivatives for `garki` (**XH**)
+#' @importFrom Rdpack reprompt
+#' @description Implements a continuous time version of the Garki model.
+#' The derivatives for the `garki` module are:
+#' \deqn{\begin{array}{rl}
+#' \Delta H &= \mathbf{B}(t,y) - \mathbf{D}(t,H) \\
+#' \Delta x_2 &= hx_1-\nu x_2-\mathbf{D}(t,x_2) \\
+#' \Delta y_1 &= \nu x_2-\alpha_1y_1-\mathbf{D}(t,y_1) \\
+#' \Delta y_2 &= \alpha_1y_1-R_1y_2-\alpha_2y_2-\mathbf{D}(t,y_2) \\
+#' \Delta y_3 &= \alpha_2y_2+\nu x_4-R_2y_3-\mathbf{D}(t,y_3) \\
+#' \Delta x_3 &= R_2y_3-hx_3-\mathbf{D}(t,x_3) \\
+#' \Delta x_4 &= hx_3-\nu x_4-\mathbf{D}(t,x_4)
+#' \end{array}}
+#' Here \eqn{\eta} is `ar`, \eqn{R_1=\eta/(\exp(\eta/r_1)-1)}, and
+#' \eqn{R_2=\eta/(\exp(\eta/r_2)-1)}.
+#' The term \eqn{\mathbf{B}(t,y)} is returned by [ramp.xds::Births], and
+#' \eqn{\mathbf{D}(t,X)} is returned by [ramp.xds::Deaths] for population \eqn{X}.
+#' @inheritParams ramp.xds::dXHdt
+#' @return a [numeric] vector
+#' @references{This implements a version of the model
+#' developed for the Garki Project
+#' \insertRef{DietzK1974GarkiModel}{ramp.library}}
+#' @keywords internal
+#' @export
+Update_XHt.garki = function(t, y, xds_obj, i){
+
+  ar <- xds_obj$terms$AR[[i]]
+
+  with(get_XH_vars(y, xds_obj, i),{
+    with(xds_obj$XH_obj[[i]],{
+      R1 = ar/(exp(ar/r1) - 1)
+      R2 = ar/(exp(ar/r2) - 1)
+
+      Ht <- H + Births(t, y, xds_obj, i) - Deaths(t, H, xds_obj, i)
+
+      x2t = x2 + ar*x1 - nu*x2 - Deaths(t, x2, xds_obj, i)
+      y1t = y1 + nu*x2 - alpha1*y1  - Deaths(t, y1, xds_obj, i)
+      y2t = y2 + alpha1*y1 - R1*y2 - alpha2*y2 - Deaths(t, y2, xds_obj, i)
+      y3t = y3 + alpha2*y2 + nu*x4 - R2*y3 - Deaths(t, y3, xds_obj, i)
+      x3t = x3 + R2*y3 - ar*x3 - Deaths(t, x3, xds_obj, i)
+      x4t = x4 + ar*x3 - nu*x4 - Deaths(t, x4, xds_obj, i)
+
+      return(c(Ht, x2t, y1t, y2t, y3t, x3t, x4t))
     })
   })
 }
@@ -121,9 +223,9 @@ get_XH_vars.garki <- function(y, xds_obj, i) {
 #' @keywords internal
 #' @export
 F_I.garki <- function(t, y, xds_obj, i){
-  y1 <- y[xds_obj$XH_obj[[i]]$ix$y1_ix]
-  return(y1)
-}
+  with(get_XH_vars(y, xds_obj,i),
+    c1*y1 + c2*y2 + c3*y3
+)}
 
 #' @title Size of effective infectious human population
 #' @description Implements [F_H] for the SIS model.
@@ -160,10 +262,13 @@ F_infectivity.garki <- function(y, xds_obj, i) {
 #' @param nu a [numeric]incubation period
 #' @param alpha1 a [numeric] rate of losing infectivity
 #' @param alpha2 a [numeric] rate of acquiring immunity
-#' @param q1 a [numeric] detection of y1
-#' @param q2 a [numeric] detection of y2
-#' @param q3 a [numeric] detection of y3
-#' @param mu a [numeric] the death rate
+#' @param c1 infectiousness for y1
+#' @param c2 infectiousness for y2
+#' @param c3 infectiousness for y3
+#' @param q1 test positivity for y1
+#' @param q2 test positivity for y2
+#' @param q3 test positivity for y3
+#'
 #' @return a [list]
 #' @keywords internal
 #' @param q test positivity; a numeric scalar or input of length `nStrata`
@@ -171,26 +276,25 @@ F_infectivity.garki <- function(y, xds_obj, i) {
 make_XH_obj_garki = function(nStrata, options=list(), b=0.55,
                              r1=.0023, r2=.023, nu=1/15,
                              alpha1=.002, alpha2=.00019,
-                             q1=.7, q2=0.5, q3=0.3, mu=1/65/365, q=0.8){
+                             c1=1, c2=0, c3=0,
+                             q1=1, q2=1, q3=0.7){
   with(options,{
-    xde <- 'ode'
-    class(xde) <- 'ode'
 
     garki = list()
     class(garki) <- "garki"
-    garki$xde <- xde
     garki$b=checkIt(b, nStrata)
     garki$r1=checkIt(r1, nStrata)
     garki$r2=checkIt(r2, nStrata)
     garki$nu=checkIt(nu, nStrata)
     garki$alpha1=checkIt(alpha1, nStrata)
     garki$alpha2=checkIt(alpha2, nStrata)
-    garki$mu=checkIt(mu, nStrata)
+    garki$c1=checkIt(c1, nStrata)
+    garki$c2=checkIt(c2, nStrata)
+    garki$c3=checkIt(c3, nStrata)
     garki$q1=checkIt(q1, nStrata)
     garki$q2=checkIt(q2, nStrata)
     garki$q3=checkIt(q3, nStrata)
 
-    garki$q = checkIt(q, nStrata)
 
     return(garki)
   })}
@@ -240,9 +344,9 @@ setup_XH_obj.garki = function(XHname, residence, xds_obj, options=list(), i=1){
 #' @keywords internal
 #' @export
 get_XH_pars.garki <- function(xds_obj, i=1) {
-  with(xds_obj$XH_obj[[i]], list(q=q,
-    b=b, r1=r1, r2=r2, nu=nu, alpha1=alpha1, alpha2=alpha2,
-    mu=mu, q1=q1, q2=q2, q3=q3
+  with(xds_obj$XH_obj[[i]], list(b=b, r1=r1,
+    r2=r2, nu=nu, alpha1=alpha1, alpha2=alpha2,
+    c1=c1, c2=c2, c3=c3, q1=q1, q2=q2, q3=q3
   ))
 }
 
@@ -263,11 +367,13 @@ change_XH_pars.garki <- function(xds_obj, options=list(), i=1) {
     xds_obj$XH_obj[[i]]$nu <- nu
     xds_obj$XH_obj[[i]]$alpha1 <- alpha1
     xds_obj$XH_obj[[i]]$alpha2 <- alpha2
-    xds_obj$XH_obj[[i]]$mu <- mu
+    xds_obj$XH_obj[[i]]$c1 <- c1
+    xds_obj$XH_obj[[i]]$c2 <- c2
+    xds_obj$XH_obj[[i]]$c3 <- c3
     xds_obj$XH_obj[[i]]$q1 <- q1
     xds_obj$XH_obj[[i]]$q2 <- q2
     xds_obj$XH_obj[[i]]$q3 <- q3
-    xds_obj$XH_obj[[i]]$q <- q
+
     return(xds_obj)
   }))}
 
@@ -293,14 +399,6 @@ change_XH_pars.garki <- function(xds_obj, options=list(), i=1) {
 #' @seealso [setup_XH_inits.garki], [change_XH_inits.garki]
 make_XH_inits_garki <- function(nStrata, options = list(), H=1000, x2=0, y1=0, y2=0, y3=0, x3=0, x4=0) {
   with(options,{
-    stopifnot(is.numeric(x2))
-    stopifnot(is.numeric(y1))
-    stopifnot(is.numeric(y2))
-    stopifnot(is.numeric(y3))
-    stopifnot(is.numeric(x3))
-    stopifnot(is.numeric(x4))
-    stopifnot(H>0)
-
     H = checkIt(H, nStrata)
     x2 = checkIt(x2, nStrata)
     y1 = checkIt(y1, nStrata)
@@ -437,8 +535,9 @@ F_prevalence.garki <- function(vars, XH_obj) {
 #' @keywords internal
 #' @export
 F_pr_obs.garki <- function(vars, XH_obj) {
-  XH_obj$q * ramp.xds::F_prevalence(vars, XH_obj)
-}
+  with(XH_obj, with(vars,
+   (q1*y1+q2*y2+q3*y3)/H
+))}
 
 #' @title Infection blocking pre-erythrocytic immunity
 #' @description Implements [F_ni] for the SIR model.
@@ -447,7 +546,7 @@ F_pr_obs.garki <- function(vars, XH_obj) {
 #' @keywords internal
 #' @export
 F_ni.garki <- function(vars, XH_obj) {
-  with(vars, with(XH_obj, (q1*y1+q2*y2+q3*y3)/H))
+  with(vars, with(XH_obj, (c1*y1+c2*y2+c3*y3)/H))
 }
 
 
@@ -470,7 +569,7 @@ get_HTC.garki <- function(xds_obj, i) {
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-check_XH.garki = function(xds_obj, i){
+check_XH.garki = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 
@@ -486,7 +585,7 @@ check_XH.garki = function(xds_obj, i){
 #' @export
 get_skillset_XH.garki = function(xds_obj,i){
   skills =   list(
-    dts         = FALSE,
+    dts         = TRUE,
     xde         = TRUE,
     delay       = FALSE,
     demography  = TRUE,

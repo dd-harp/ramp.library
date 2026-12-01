@@ -9,6 +9,8 @@
 # varepsilon, and get_XH_pars.SEIRV returns them, but change_XH_pars.SEIRV
 # does not update them. Decide whether to support changes or document the restriction.
 
+# The SEIRV module for the XH component ----
+
 #' @title The `SEIRV` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a Susceptible-Exposed-Infectious-Recovered-Vaccinated
@@ -86,6 +88,7 @@
 #' and has no treatment parameters `rho` or `sigma`.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SEIRV], [setup_XH_obj.SEIRV]
 #' + Dynamics: [dXHdt.SEIRV]
 #' + Parameters: [change_XH_pars.SEIRV]
@@ -561,7 +564,7 @@ get_HTC.SEIRV <- function(xds_obj, i) {
 #' @keywords internal
 #' @seealso [SEIRV]
 #' @export
-check_XH.SEIRV = function(xds_obj, i){
+check_XH.SEIRV = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

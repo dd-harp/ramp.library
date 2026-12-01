@@ -9,6 +9,8 @@
 # inside inits and update stored H, I, P instead of derived S. Confirm H
 # update semantics, preservation of cfoi, partial updates, and species isolation.
 
+# The SIPd module for the XH component ----
+
 #' @title The `SIPd` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a delay Susceptible-Infected-chemoProtected
@@ -86,6 +88,7 @@
 #' unlike `SIP`, it has no `sigma` parameter.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SIPd], [setup_XH_obj.SIPd]
 #' + Dynamics: [dXHdt.SIPd]
 #' + Parameters: [get_XH_pars.SIPd], [change_XH_pars.SIPd]
@@ -564,7 +567,7 @@ F_pfpr_by_pcr.SIPd <- function(vars, XH_obj) {
 #' @keywords internal
 #' @seealso [SIPd]
 #' @export
-check_XH.SIPd = function(xds_obj, i){
+check_XH.SIPd = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

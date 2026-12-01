@@ -367,7 +367,7 @@ parse_MY_orbits.newMYname <- function(outputs, xds_obj, s) {
 #' @inheritParams ramp.xds::check_MY
 #' @return an **`xds`** model object
 #' @export
-check_MY.newMYname <- function(xds_obj, s) {
+check_MY.newMYname <- function(xds_obj, t=0, s) {
   xds_obj
 }
 

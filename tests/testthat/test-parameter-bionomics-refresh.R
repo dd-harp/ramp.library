@@ -1,18 +1,11 @@
 testthat::test_that("library changers refresh bionomics without applying effect sizes", {
-  files <- c("adult-MY-BQ.R", "adult-MY-BQm.R", "adult-MY-SEI.R",
-             "adult-MY-BRQS.R", "aquatic-L-stages.R")
-  for (file in files) {
-    definitions <- parse(testthat::test_path("..", "..", "R", file))
-    definition <- Filter(function(e) {
-      is.call(e) && as.character(e[[1]])[1] %in% c("<-", "=") &&
-        grepl("^change_(MY|L)_pars\\.", as.character(e[[2]])[1])
-    }, definitions)
-    testthat::expect_length(definition, 1L)
-    name <- as.character(definition[[1]][[2]])
+  changers <- c(paste0("change_MY_pars.", c("BQ", "BQm", "SEI", "BRQS")),
+                "change_L_pars.stages")
+  for (name in changers) {
     aquatic <- startsWith(name, "change_L")
     component <- if (aquatic) "L_obj" else "MY_obj"
     env <- new.env(parent = baseenv())
-    eval(definition[[1]], env)
+    copy_library_functions(name, env)
     parameters <- c("f", "q", "g", "sigma", "sigma_b", "sigma_q", "mu", "nu",
                     "eip", "eggsPerBatch", "psi_E", "phi_E", "phi_P", "psi_P",
                     outer(c("psi", "xi", "phi", "theta"), 1:4, paste0))
@@ -48,13 +41,7 @@ testthat::test_that("library changers refresh bionomics without applying effect 
 
 testthat::test_that("BRQS changes its direct parameter fields and returns the model", {
   env <- new.env(parent = baseenv())
-  definitions <- parse(testthat::test_path("..", "..", "R", "adult-MY-BRQS.R"))
-  for (definition in definitions) {
-    if (is.call(definition) && as.character(definition[[1]])[1] %in% c("<-", "=") &&
-        as.character(definition[[2]])[1] %in% c("change_MY_pars.BRQS", "MBionomics.BRQS")) {
-      eval(definition, env)
-    }
-  }
+  copy_library_functions(c("change_MY_pars.BRQS", "MBionomics.BRQS"), env)
   env$checkIt <- ramp.xds::checkIt
   env$get_inits <- function(...) numeric()
   env$MBionomics <- env$MBionomics.BRQS

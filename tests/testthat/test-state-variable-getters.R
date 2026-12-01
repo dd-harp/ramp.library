@@ -1,16 +1,9 @@
 testthat::test_that("BRQS and garki getters return uniquely named states and derived quantities", {
   for (module in c("BRQS", "garki")) {
     component <- if (module == "BRQS") "MY" else "XH"
-    file <- if (module == "BRQS") "adult-MY-BRQS.R" else "malaria-garki.R"
     getter <- paste0("get_", component, "_vars.", module)
     env <- new.env(parent = baseenv())
-    for (definition in parse(testthat::test_path("..", "..", "R", file))) {
-      if (is.call(definition) &&
-          as.character(definition[[1]])[1] %in% c("<-", "=") &&
-          identical(as.character(definition[[2]]), getter)) {
-        eval(definition, env)
-      }
-    }
+    copy_library_functions(getter, env)
     states <- if (module == "BRQS") {
       c("Su", "Bu", "Ru", "Qu", "Sy", "By", "Ry", "Qy", "Sz", "Bz", "Rz", "Qz")
     } else c("H", "x2", "x3", "x4", "y1", "y2", "y3")

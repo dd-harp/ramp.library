@@ -1,15 +1,6 @@
 testthat::test_that("BRQS setup stores initial values on the selected mosquito module", {
-  expressions <- parse(testthat::test_path("..", "..", "R", "adult-MY-BRQS.R"))
   env <- new.env(parent = baseenv())
-  for (name in c("make_MY_inits_BRQS", "setup_MY_inits.BRQS")) {
-    definition <- Filter(function(expr) {
-      is.call(expr) &&
-        as.character(expr[[1]])[1] %in% c("<-", "=") &&
-        identical(expr[[2]], as.name(name))
-    }, expressions)
-    testthat::expect_length(definition, 1L)
-    eval(definition[[1]], env)
-  }
+  copy_library_functions(c("make_MY_inits_BRQS", "setup_MY_inits.BRQS"), env)
   env$checkIt <- ramp.xds::checkIt
   states <- c("Su", "Bu", "Ru", "Qu", "Sy", "By", "Ry", "Qy",
               "Sz", "Bz", "Rz", "Qz")

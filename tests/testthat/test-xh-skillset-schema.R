@@ -2,15 +2,7 @@ test_that("library XH skill sets report diagnostics only for malaria models", {
   modules <- c("SEIR", "SEIRV", "SIR", "SIRS", "SEIS", "SEISd",
                "SIP", "SIPd", "garki")
   methods <- new.env(parent = baseenv())
-  for (file in list.files(test_path("..", "..", "R"), "[.]R$", full.names = TRUE)) {
-    for (definition in parse(file)) {
-      if (is.call(definition) && length(definition) >= 3L &&
-          is.symbol(definition[[2]]) &&
-          grepl("^get_skillset_XH[.]", as.character(definition[[2]]))) {
-        eval(definition, methods)
-      }
-    }
-  }
+  copy_library_functions(paste0("get_skillset_XH.", modules), methods)
   fields <- c("dts", "xde", "delay", "demography", "malaria",
               "pr_obs", "pf_lm", "pf_rdt", "pf_pcr", "mda", "msat")
   for (module in modules) {
