@@ -1,15 +1,17 @@
 testthat::test_that("BRQS and SIPd index setup and consumers share module-level storage", {
   for (module in c("BRQS", "SIPd")) {
     component <- if (module == "BRQS") "MY" else "XH"
-    file <- if (module == "BRQS") "adult-MY-BRQS.R" else "malaria-XH-SIPd.R"
     env <- new.env(parent = baseenv())
     env$tail <- utils::tail
     env$get_f <- function(...) 2
-    for (definition in parse(testthat::test_path("..", "..", "R", file))) {
-      if (is.call(definition) && as.character(definition[[1]])[1] %in% c("<-", "=")) {
-        eval(definition, env)
-      }
+    functions <- if (module == "BRQS") {
+      c("setup_MY_ix.BRQS", "F_fqZ.BRQS", "F_fqM.BRQS", "F_eggs.BRQS",
+        "parse_MY_orbits.BRQS")
+    } else {
+      c("setup_XH_ix.SIPd", "get_XH_vars.SIPd", "F_I.SIPd",
+        "parse_XH_orbits.SIPd", "F_ni.SIPd", "F_prevalence.SIPd")
     }
+    copy_library_functions(functions, env)
     env$F_ni <- function(vars, XH_obj) env$F_ni.SIPd(vars, XH_obj)
     env$F_prevalence <- function(vars, XH_obj) env$F_prevalence.SIPd(vars, XH_obj)
     for (species in 1:2) {
@@ -65,8 +67,15 @@ testthat::test_that("BRQS and SIPd index setup and consumers share module-level 
 })
 
 testthat::test_that("index consumers no longer refer to legacy storage", {
-  for (file in c("adult-MY-BRQS.R", "malaria-XH-SIPd.R", "human-XH-SEISd.R")) {
-    code <- paste(deparse(parse(testthat::test_path("..", "..", "R", file))), collapse = "\n")
+  namespace <- asNamespace("ramp.library")
+  for (module in c("BRQS", "SIPd", "SEISd")) {
+    names <- ls(namespace, all.names = TRUE)
+    names <- names[grepl(paste0("([._])", module, "($|[.])"), names)]
+    testthat::expect_gt(length(names), 0L)
+    functions <- Filter(is.function, mget(names, envir = namespace, inherits = FALSE))
+    code <- paste(vapply(functions, function(fun) {
+      paste(deparse(body(fun)), collapse = "\n")
+    }, character(1)), collapse = "\n")
     testthat::expect_false(grepl("xds_obj$ix$X", code, fixed = TRUE))
     testthat::expect_false(grepl("xds_obj$ix$MY", code, fixed = TRUE))
     testthat::expect_false(grepl("xds_obj$MY[[", code, fixed = TRUE))

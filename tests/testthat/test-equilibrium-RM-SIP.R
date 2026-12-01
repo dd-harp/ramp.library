@@ -69,7 +69,7 @@ test_that("test equilibrium with macdonald adults (DDE), SIP_xde humans, trivial
                       TSoptions = list(name = TaR), Koptions=K_matrix,
                       HPop=H, membership=membership,
                       nPatches=nPatches, residence=residence)
-  params <- check_MY(params, 1)
+  params <- check_MY(params, 0, 1)
   steady_state_X(foi, H, params, 1) -> ssI
   params <- change_XH_inits(params, options=ssI, i=1)
 

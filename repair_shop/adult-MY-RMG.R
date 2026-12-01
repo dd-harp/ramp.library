@@ -22,7 +22,7 @@ skill_set_MY.RMG = function(MYname){
 #'
 #' @returns an **`xds`** model object
 #' @export
-check_MY.RMG = function(xds_obj, s){
+check_MY.RMG = function(xds_obj, t=0, s){
   return(xds_obj)
 }
 

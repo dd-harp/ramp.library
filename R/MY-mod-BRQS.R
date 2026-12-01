@@ -14,6 +14,8 @@
 # TODO: Align dMYdt.BRQS's top-level Lambda and kappa reads with the shared
 # dynamical terms at xds_obj$terms$Lambda and xds_obj$terms$kappa.
 
+# The BRQS module for the MY component ----
+
 #' @title The `BRQS` module for the **MY** component
 #' @description
 #' Implements the **MY** component using a BRQS (Blood-feeding / Resting /
@@ -98,6 +100,7 @@
 #' for distribution among aquatic habitats.
 #'
 #' @seealso
+#' + [ramp.xds::MY_module_list]
 #' + Basic setup: [make_MY_obj_BRQS], [setup_MY_obj.BRQS]
 #' + Dynamics: [dMYdt.BRQS]
 #' + Biting and eggs: [F_fqZ.BRQS], [F_fqM.BRQS], [F_eggs.BRQS]

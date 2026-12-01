@@ -2,6 +2,8 @@
 
 
 
+# The SIP module for the XH component ----
+
 #' @title The `SIP` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a Susceptible-Infected-chemoProtected
@@ -81,6 +83,7 @@
 #' `xi` and `sigma` remain active when the mass-treatment functions are zero.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SIP], [setup_XH_obj.SIP]
 #' + Dynamics: [dXHdt.SIP]
 #' + Parameters: [get_XH_pars.SIP], [change_XH_pars.SIP]
@@ -550,7 +553,7 @@ F_pfpr_by_pcr.SIP <- function(vars, XH_obj) {
 #' @keywords internal
 #' @seealso [SIP]
 #' @export
-check_XH.SIP = function(xds_obj, i){
+check_XH.SIP = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

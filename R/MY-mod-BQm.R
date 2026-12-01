@@ -6,6 +6,8 @@
 # make_MY_obj_BQm initializes separate sigma_b and sigma_q parameter objects.
 # Align the getter with the constructor and change_MY_pars.BQm, and test coverage.
 
+# The BQm module for the MY component ----
+
 #' @title The `BQm` module for the **MY** component
 #' @description
 #' Implements a mosquito blood-feeding / egg-laying queue model. Its
@@ -73,6 +75,7 @@
 #' for distribution among aquatic habitats.
 #'
 #' @seealso
+#' + [ramp.xds::MY_module_list]
 #' + Basic setup: [make_MY_obj_BQm], [setup_MY_obj.BQm]
 #' + Dynamics: [dMYdt.BQm]
 #' + Biting and eggs: [F_fqZ.BQm], [F_fqM.BQm], [F_eggs.BQm]
@@ -585,7 +588,7 @@ parse_MY_orbits.BQm <- function(outputs, xds_obj, s) {
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-check_MY.BQm = function(xds_obj, s){
+check_MY.BQm = function(xds_obj, t=0, s){
   return(xds_obj)
 }
 

@@ -6,6 +6,8 @@
 # TODO: Review change_XH_inits.SIRS repairs: read fallback values from inits
 # and update H instead of S. Confirm partial updates and species isolation.
 
+# The SIRS module for the XH component ----
+
 #' @title The `SIRS` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a Susceptible-Infectious-Recovered-Susceptible
@@ -72,6 +74,7 @@
 #' and has no treatment parameters `rho` or `sigma`.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SIRS], [setup_XH_obj.SIRS]
 #' + Dynamics: [dXHdt.SIRS]
 #' + Parameters: [change_XH_pars.SIRS]
@@ -494,7 +497,7 @@ get_HTC.SIRS <- function(xds_obj, i) {
 #' @keywords internal
 #' @seealso [SIRS]
 #' @export
-check_XH.SIRS = function(xds_obj, i){
+check_XH.SIRS = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

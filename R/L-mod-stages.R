@@ -4,6 +4,8 @@
 # TODO: Reconcile the Emergence anchor formula psi_P*P with F_emerge.stages,
 # which returns psi_P*P/2. Confirm the intended female-emergence convention.
 
+# The stages module for the L component ----
+
 #' @title The `stages` module for the **L** component
 #' @description
 #' A staged aquatic mosquito development model with four larval instars.
@@ -64,6 +66,7 @@
 #' The emergence rate of adult, female mosquitoes from each habitat is:
 #' \deqn{\alpha = \psi_P P}
 #'
+#' @seealso [ramp.xds::L_module_list]
 #' @name stages
 #' @rdname stages
 NULL
@@ -510,7 +513,7 @@ parse_L_orbits.stages <- function(outputs, xds_obj, s) {
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-check_L.stages = function(xds_obj, s){
+check_L.stages = function(xds_obj, t=0, s){
   return(xds_obj)
 }
 

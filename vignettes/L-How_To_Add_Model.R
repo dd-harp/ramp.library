@@ -349,7 +349,7 @@ parse_L_orbits.newLname <- function(outputs, xds_obj, s) {
 #' @inheritParams ramp.xds::check_L
 #' @return an **`xds`** model object
 #' @export
-check_L.newLname <- function(xds_obj, s) {
+check_L.newLname <- function(xds_obj, t=0, s) {
   return(xds_obj)
 }
 

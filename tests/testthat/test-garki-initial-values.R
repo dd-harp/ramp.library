@@ -1,15 +1,6 @@
 testthat::test_that("garki initial-value changes update only the selected host's stored values", {
-  expressions <- parse(testthat::test_path("..", "..", "R", "malaria-garki.R"))
   env <- new.env(parent = baseenv())
-  for (name in c("make_XH_inits_garki", "change_XH_inits.garki")) {
-    definition <- Filter(function(expr) {
-      is.call(expr) &&
-        as.character(expr[[1]])[1] %in% c("<-", "=") &&
-        identical(expr[[2]], as.name(name))
-    }, expressions)
-    testthat::expect_length(definition, 1L)
-    eval(definition[[1]], env)
-  }
+  copy_library_functions(c("make_XH_inits_garki", "change_XH_inits.garki"), env)
   env$checkIt <- ramp.xds::checkIt
   model <- list(
     nStrata = c(2L, 5L),

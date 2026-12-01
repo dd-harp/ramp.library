@@ -4,6 +4,8 @@
 # TODO: Review change_XH_inits.SIR repairs: write to inits and update H
 # instead of S. Confirm constructor consistency, partial updates, and species isolation.
 
+# The SIR module for the XH component ----
+
 #' @title The `SIR` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a Susceptible-Infectious-Recovered
@@ -68,6 +70,7 @@
 #' and has no treatment parameters `rho` or `sigma`.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SIR], [setup_XH_obj.SIR]
 #' + Dynamics: [dXHdt.SIR]
 #' + Parameters: [change_XH_pars.SIR]
@@ -480,7 +483,7 @@ get_HTC.SIR <- function(xds_obj, i) {
 #' @keywords internal
 #' @seealso [SIR]
 #' @export
-check_XH.SIR = function(xds_obj, i){
+check_XH.SIR = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

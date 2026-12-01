@@ -3,6 +3,8 @@
 # inside inits and update H, E, I without adding derived S. Confirm cases
 # remains unchanged, partial updates work, and other species are preserved.
 
+# The SEISd module for the XH component ----
+
 #' @title The `SEISd` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a delay Susceptible-Exposed-Infectious-Susceptible
@@ -79,6 +81,7 @@
 #' them to susceptibility; exposed individuals and exposure history are unaffected.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SEISd], [setup_XH_obj.SEISd]
 #' + Dynamics: [dXHdt.SEISd]
 #' + Parameters: [get_XH_pars.SEISd], [change_XH_pars.SEISd]
@@ -544,7 +547,7 @@ F_pfpr_by_pcr.SEISd <- function(vars, XH_obj) {
 #' @keywords internal
 #' @seealso [SEISd]
 #' @export
-check_XH.SEISd = function(xds_obj, i){
+check_XH.SEISd = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

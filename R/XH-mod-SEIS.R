@@ -7,6 +7,8 @@
 # inside inits and update H, E, I without adding derived S. Confirm partial
 # updates, constructor consistency, and species isolation.
 
+# The SEIS module for the XH component ----
+
 #' @title The `SEIS` module for the **XH** component
 #' @description
 #' `SEIS` implements the S-E-I-S family of compartmental models for malaria as a
@@ -95,6 +97,7 @@
 #' them to susceptibility; exposed individuals are unaffected.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SEIS], [setup_XH_obj.SEIS]
 #' + Dynamics: [dXHdt.SEIS]
 #' + Parameters: [get_XH_pars.SEIS], [change_XH_pars.SEIS]
@@ -550,7 +553,7 @@ F_pfpr_by_pcr.SEIS <- function(vars, XH_obj) {
 #' @keywords internal
 #' @seealso [SEIS]
 #' @export
-check_XH.SEIS = function(xds_obj, i){
+check_XH.SEIS = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

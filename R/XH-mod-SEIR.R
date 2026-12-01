@@ -7,6 +7,8 @@
 # TODO: Review change_XH_inits.SEIR repairs: read and write module-level inits
 # instead of XH_inits. Confirm partial updates and species isolation.
 
+# The SEIR module for the XH component ----
+
 #' @title The `SEIR` module for the **XH** component
 #' @description
 #' Implements the **XH** component using a Susceptible-Exposed-Infectious-Recovered
@@ -79,6 +81,7 @@
 #' and has no treatment parameters `rho` or `sigma`.
 #'
 #' @seealso
+#' + [ramp.xds::XH_module_list]
 #' + Basic Setup: [make_XH_obj_SEIR], [setup_XH_obj.SEIR]
 #' + Dynamics: [dXHdt.SEIR]
 #' + Parameters: [change_XH_pars.SEIR]
@@ -516,7 +519,7 @@ get_HTC.SEIR <- function(xds_obj, i) {
 #' @keywords internal
 #' @seealso [SEIR]
 #' @export
-check_XH.SEIR = function(xds_obj, i){
+check_XH.SEIR = function(xds_obj, t=0, i){
   return(xds_obj)
 }
 

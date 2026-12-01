@@ -6,6 +6,8 @@
 # TODO: Review Update_MYt.SEI's top-level Lambda/kappa reads, MYday and ccc
 # dependencies, and use of Omega as a one-step matrix rather than a rate matrix.
 
+# The SEI module for the MY component ----
+
 #' @title The `SEI` module for the **MY** component
 #' @description
 #' Implements the **MY** component using a Susceptible-Exposed-Infectious
@@ -94,6 +96,7 @@
 #' for distribution among aquatic habitats.
 #'
 #' @seealso
+#' + [ramp.xds::MY_module_list]
 #' + Basic setup: [make_MY_obj_SEI], [setup_MY_obj.SEI]
 #' + Dynamics: [dMYdt.SEI], [Update_MYt.SEI]
 #' + Biting and eggs: [F_fqZ.SEI], [F_fqM.SEI], [F_eggs.SEI]
@@ -607,7 +610,7 @@ parse_MY_orbits.SEI <- function(outputs, xds_obj, s) {with(xds_obj$MY_obj[[s]]$i
 #' @return an **`xds`** model object
 #' @keywords internal
 #' @export
-check_MY.SEI = function(xds_obj, s){
+check_MY.SEI = function(xds_obj, t=0, s){
   return(xds_obj)
 }
 

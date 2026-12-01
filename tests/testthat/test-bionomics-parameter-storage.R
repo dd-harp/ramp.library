@@ -1,13 +1,11 @@
 testthat::test_that("MY ports apply all effects once and getters read realized values", {
   for (module in c("BQ", "BQm", "SEI")) {
     env <- new.env(parent = asNamespace("ramp.library"))
-    for (file in c(paste0("adult-MY-", module, ".R"), "mosquito_demography.R")) {
-      for (definition in parse(testthat::test_path("..", "..", "R", file))) {
-        if (is.call(definition) && as.character(definition[[1]])[1] %in% c("<-", "=")) {
-          eval(definition, env)
-        }
-      }
-    }
+    copy_library_functions(
+      c(paste0(c("MBionomics.", "MEffectSizes.", "get_f.", "get_q.", "get_g.",
+                 "get_sigma."), module), "change_Omega_b", "change_Omega_q"),
+      env
+    )
     ports <- c("f", "q", "g", if (module == "SEI") "sigma" else c("sigma_b", "sigma_q"),
                "mu", "nu", "eip")
     if (module == "SEI") ports <- c(ports, "K_matrix")
@@ -84,14 +82,14 @@ testthat::test_that("non-port stages and BRQS parameters remain direct", {
   for (module in c("stages", "BRQS")) {
     env <- new.env(parent = asNamespace("ramp.library"))
     aquatic <- module == "stages"
-    file <- if (aquatic) "aquatic-L-stages.R" else "adult-MY-BRQS.R"
-    for (definition in parse(testthat::test_path("..", "..", "R", file))) {
-      if (is.call(definition) && as.character(definition[[1]])[1] %in% c("<-", "=")) {
-        eval(definition, env)
-      }
-    }
     component <- if (aquatic) "L_obj" else "MY_obj"
     prefix <- if (aquatic) "L" else "M"
+    copy_library_functions(
+      c(paste0("make_", if (aquatic) "L" else "MY", "_obj_", module),
+        paste0(prefix, c("Bionomics.", "EffectSizes."), module),
+        if (!aquatic) c("get_f.BRQS", "get_q.BRQS")),
+      env
+    )
     constructor <- env[[if (aquatic) "make_L_obj_stages" else "make_MY_obj_BRQS"]]
     testthat::expect_false(any(grepl("_t$|^es_", all.names(body(constructor)))))
     object <- if (aquatic) env$make_L_obj_stages(3L) else list(f = c(1, 2, 3), q = c(0.5, 0.6, 0.7))
