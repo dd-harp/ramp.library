@@ -124,7 +124,7 @@
     <div class="page-header toc-ignore">
       <h1 data-toc-skip>The Garki Model</h1>
             
-            <h4 data-toc-skip class="date">November 30, 2026</h4>
+            <h4 data-toc-skip class="date">December 01, 2026</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/dd-harp/ramp.xds/blob/HEAD/vignettes/X-garki.Rmd" class="external-link"><code>vignettes/X-garki.Rmd</code></a></small>
       <div class="hidden name"><code>X-garki.Rmd</code></div>
@@ -133,12 +133,68 @@
 
     
     
-<p>add this.</p>
+<p>This module implements a model of malaria infection and immunity
+developed for the Garki Project, herein called the Garki Model. The
+model has been modified slightly from the original:</p>
+<ul>
+<li><p>in the published model, transition from exposed states
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>2</mn></msub><mo>→</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">x_2 \rightarrow y_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mn>3</mn></msub><mo>→</mo><msub><mi>y</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">x_3 \rightarrow y_3</annotation></semantics></math>)
+occurred after a delay of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi><mo>=</mo><mn>15</mn></mrow><annotation encoding="application/x-tex">N=15</annotation></semantics></math>
+days. Here the transition occurs at a constant per-capita rate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math>.</p></li>
+<li><p>in the published model, the states
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>2</mn></msub><annotation encoding="application/x-tex">y_2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>3</mn></msub><annotation encoding="application/x-tex">y_3</annotation></semantics></math>
+were not infectious. Here they transmit with probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>2</mn></msub><annotation encoding="application/x-tex">c_2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>c</mi><mn>3</mn></msub><annotation encoding="application/x-tex">c_3</annotation></semantics></math>.
+The default values align with the original publication:
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>c</mi><mn>2</mn></msub><mo>=</mo><msub><mi>c</mi><mn>3</mn></msub><mo>=</mo><mn>0</mn><mi>.</mi></mrow><annotation encoding="application/x-tex">c_2=c_3=0.</annotation></semantics></math></p></li>
+<li><p>the module uses the flexible implentation for birth and death
+models;</p></li>
+</ul>
+<p>The original model was a discrete time system. This module implements
+the model as a discrete-time system and as a system of ordinary
+differential equations.</p>
+<hr>
+<div class="float">
+<img src="garki.drawio.png" style="width:100.0%" alt="Figure — a flow diagram for the Garki Model: grey states (x_1 and x_3) are uninfected; yellow states (x_2 and x_4) are incubating; the red state is infected and infectious (y_1); in the original model, the purple states are infected but not infectious (y_2 and y_3). Immunity develops Births enter the x_1 state. Deaths occur from all states at a constant, per-capita rate."><div class="figcaption">
+<strong>Figure</strong> — a flow diagram for the
+Garki Model: grey states
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>3</mn></msub><annotation encoding="application/x-tex">x_3</annotation></semantics></math>)
+are uninfected; yellow states
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>2</mn></msub><annotation encoding="application/x-tex">x_2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>4</mn></msub><annotation encoding="application/x-tex">x_4</annotation></semantics></math>)
+are incubating; the red state is infected and infectious
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>1</mn></msub><annotation encoding="application/x-tex">y_1</annotation></semantics></math>);
+in the original model, the purple states are infected but not infectious
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>2</mn></msub><annotation encoding="application/x-tex">y_2</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>y</mi><mn>3</mn></msub><annotation encoding="application/x-tex">y_3</annotation></semantics></math>).
+Immunity develops Births enter the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>x</mi><mn>1</mn></msub><annotation encoding="application/x-tex">x_1</annotation></semantics></math>
+state. Deaths occur from all states at a constant, per-capita
+rate.</div>
+</div>
+<hr>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dd-harp.github.io/ramp.xds/" class="external-link">ramp.xds</a></span><span class="op">)</span></span>
+<span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://dd-harp.github.io/ramp.xds/" class="external-link">ramp.library</a></span><span class="op">)</span></span></code></pre></div>
+<div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">garki</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dd-harp.github.io/ramp.xds/reference/xds_setup.html" class="external-link">xds_setup</a></span><span class="op">(</span>XHname <span class="op">=</span> <span class="st">"garki"</span>, MYname <span class="op">=</span> <span class="st">"SI"</span><span class="op">)</span></span>
 <span><span class="va">garki</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://dd-harp.github.io/ramp.xds/reference/xds_solve.html" class="external-link">xds_solve</a></span><span class="op">(</span><span class="va">garki</span>, Tmax<span class="op">=</span><span class="fl">3650</span>, dt <span class="op">=</span> <span class="fl">15</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://dd-harp.github.io/ramp.xds/reference/xds_plot_X.html" class="external-link">xds_plot_X</a></span><span class="op">(</span><span class="va">garki</span>, <span class="fl">1</span><span class="op">)</span></span></code></pre></div>
-<p><img src="X-garki_files/figure-html/unnamed-chunk-3-1.png" class="r-plt" alt="" width="576"></p>
+<div class="section level2">
+<h2 id="background">Background<a class="anchor" aria-label="anchor" href="#background"></a>
+</h2>
 <p>In the early 1950s, George Macdonald’s updated Ross’s mathematical
 theory and published a quantitative synthesis of malaria epidemiology
 and control. In field trials in the late 1960s, Macdonald’s models were
@@ -166,6 +222,7 @@ from <a href="https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2481204/pdf/bullwho00
 WHO</a>.</p></li>
 </ol>
 </div>
+  </div>
 
   <div class="col-md-3 hidden-xs hidden-sm" id="pkgdown-sidebar">
 

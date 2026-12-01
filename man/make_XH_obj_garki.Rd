@@ -49,8 +49,6 @@ make_XH_obj_garki(
 \item{q2}{test positivity for y2}
 
 \item{q3}{test positivity for y3}
-
-\item{q}{test positivity; a numeric scalar or input of length \code{nStrata}}
 }
 \value{
 a \link{list}

@@ -224,8 +224,9 @@ get_XH_vars.garki <- function(y, xds_obj, i) {
 #' @export
 F_I.garki <- function(t, y, xds_obj, i){
   with(get_XH_vars(y, xds_obj,i),
+       with(xds_obj$XH_obj[[i]],
     c1*y1 + c2*y2 + c3*y3
-)}
+))}
 
 #' @title Size of effective infectious human population
 #' @description Implements [F_H] for the SIS model.
@@ -271,7 +272,7 @@ F_infectivity.garki <- function(y, xds_obj, i) {
 #'
 #' @return a [list]
 #' @keywords internal
-#' @param q test positivity; a numeric scalar or input of length `nStrata`
+#'
 #' @export
 make_XH_obj_garki = function(nStrata, options=list(), b=0.55,
                              r1=.0023, r2=.023, nu=1/15,

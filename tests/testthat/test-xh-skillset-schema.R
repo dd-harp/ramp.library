@@ -15,7 +15,7 @@ test_that("library XH skill sets report diagnostics only for malaria models", {
     expect_true(all(vapply(skills, function(x) {
       is.logical(x) && length(x) == 1L && !is.na(x)
     }, logical(1))))
-    expect_false(skills$dts)
+    expect_identical(skills$dts, module == "garki", info = module)
     expect_true(skills$xde)
     expect_identical(skills$delay, module %in% c("SEISd", "SIPd"))
     expect_true(skills$demography)
